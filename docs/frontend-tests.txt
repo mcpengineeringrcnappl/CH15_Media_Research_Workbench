@@ -1,0 +1,15 @@
+
+> mcp-ch15-media-research-workbench@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-HTuueK
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 82ms
+ ✓ src/learning.test.tsx (10 tests) 175ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  02:24:22
+   Duration  738ms (environment 44%, tests 22%, transform 15%, setup 10%, import 9%)
+

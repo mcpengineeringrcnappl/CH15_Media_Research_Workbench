@@ -1,0 +1,179 @@
+{
+  "chapter": 15,
+  "title": "Media Research Workbench",
+  "concept": "MCP Client Architecture and SDK Engineering",
+  "domain": "Media & Entertainment",
+  "policy": "Specify client SDK abstraction, connection pooling, session ownership, cancellation and secure credential storage.",
+  "entities": [
+    "Media asset",
+    "rights window",
+    "connection profile",
+    "server capability",
+    "session"
+  ],
+  "capabilities": [
+    {
+      "name": "server_connection_profiles",
+      "description": "List fixed, approved chapter-local MCP connection profiles without exposing arbitrary commands or endpoints.",
+      "server": "primary",
+      "output_model": "ConnectionProfileResult",
+      "parameter_schema": {"type": "object", "properties": {"profile_id": {"type": "string", "default": "primary", "enum": ["primary"]}}, "additionalProperties": false},
+      "example_parameters": {"profile_id": "primary"}
+    },
+    {
+      "name": "session_lifecycle",
+      "description": "Describe trusted-host ownership, request scope, cancellation and credential handling for the active MCP session.",
+      "server": "primary",
+      "output_model": "SessionLifecycleResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "asset_search",
+      "description": "Search the selected authorized media record by title or asset metadata.",
+      "server": "primary",
+      "output_model": "AssetSearchResult",
+      "parameter_schema": {"type": "object", "properties": {"query": {"type": "string", "default": "", "maxLength": 128}}, "additionalProperties": false},
+      "example_parameters": {"query": "documentary"}
+    },
+    {
+      "name": "rights_metadata_lookup",
+      "description": "Evaluate the selected asset's synthetic date and territory window; availability is not licensing permission.",
+      "server": "primary",
+      "output_model": "RightsMetadataResult",
+      "parameter_schema": {"type": "object", "properties": {"date": {"type": "string", "default": "2026-11-10", "format": "date", "maxLength": 10}, "territory": {"type": "string", "default": "US", "enum": ["US", "EU", "APAC"]}}, "additionalProperties": false},
+      "example_parameters": {"date": "2026-11-10", "territory": "US"}
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": true,
+  "workflow": "media-review",
+  "records": [
+    {
+      "id": "dac81b3d-35c2-4361-80e4-8368f95a17c9",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Media asset / synthetic alpha",
+      "kind": "Media asset",
+      "data": {
+        "asset": "Synthetic documentary interview",
+        "rights_start": "2026-01-01",
+        "rights_end": "2026-12-31",
+        "territories": [
+          "US",
+          "EU"
+        ]
+      }
+    },
+    {
+      "id": "54b8eb74-0b7d-4bc5-9db5-08b946d4a47d",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Media asset / synthetic beta",
+      "kind": "Media asset",
+      "data": {
+        "asset": "Synthetic documentary interview",
+        "rights_start": "2026-01-01",
+        "rights_end": "2026-12-31",
+        "territories": [
+          "US",
+          "EU"
+        ]
+      }
+    },
+    {
+      "id": "bf9c5e3d-02db-424b-853a-c13135da0a44",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Media asset / synthetic alpha",
+      "kind": "Media asset",
+      "data": {
+        "asset": "Synthetic documentary interview",
+        "rights_start": "2026-01-01",
+        "rights_end": "2026-12-31",
+        "territories": [
+          "US",
+          "EU"
+        ]
+      }
+    },
+    {
+      "id": "69e8d949-1c02-4de6-81ce-709d72b8e070",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Media asset / synthetic beta",
+      "kind": "Media asset",
+      "data": {
+        "asset": "Synthetic documentary interview",
+        "rights_start": "2026-01-01",
+        "rights_end": "2026-12-31",
+        "territories": [
+          "US",
+          "EU"
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "date": "2026-11-10",
+    "territory": "US"
+  },
+  "denied_parameters": {
+    "date": "2026-11-10",
+    "territory": "APAC"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "profile_id": {"type": "string", "default": "primary", "enum": ["primary"]},
+      "query": {"type": "string", "default": "", "maxLength": 128},
+      "date": {"type": "string", "default": "2026-11-10", "format": "date", "maxLength": 10},
+      "territory": {"type": "string", "default": "US", "enum": ["US", "EU", "APAC"]}
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "asset": {
+        "type": "string"
+      },
+      "rights_start": {
+        "type": "string"
+      },
+      "rights_end": {
+        "type": "string"
+      },
+      "territories": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "asset",
+      "rights_start",
+      "rights_end",
+      "territories"
+    ]
+  },
+  "ui_port": 5188,
+  "api_port": 8015,
+  "accent": "#745381",
+  "personas": [
+    "Media researcher",
+    "rights manager",
+    "client platform engineer"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

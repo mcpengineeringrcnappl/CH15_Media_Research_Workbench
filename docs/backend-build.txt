@@ -1,0 +1,56 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 889B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 600B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/mcp-ch12-companion-backend:local
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 83B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 65.55kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/8] FROM docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc
+#6 resolve docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc 0.0s done
+#6 DONE 0.0s
+
+#7 [3/8] COPY requirements.lock ./
+#7 CACHED
+
+#8 [5/8] COPY companion ./companion
+#8 CACHED
+
+#9 [4/8] RUN pip install -r requirements.lock && (id -u companion >/dev/null 2>&1 || useradd --uid 10001 --create-home companion)
+#9 CACHED
+
+#10 [2/8] WORKDIR /app
+#10 CACHED
+
+#11 [6/8] COPY tests ./tests
+#11 CACHED
+
+#12 [7/8] COPY . /project/backend
+#12 DONE 0.0s
+
+#13 [8/8] COPY profile.json /project/profile.json
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:9bf8f11afb722e2b551d1cfed6356ea59bb2fbd4124d722adda6b4693cdcc3ec 0.0s done
+#14 exporting config sha256:0dcf8c4f7e9a0d7df4ed9a105672d311c08fd50b75770bb5b83f91784443d716 0.0s done
+#14 exporting attestation manifest sha256:9ccc94fb9304785a7b562ae67480edd4a0b473ec71a16eff5b628757ee7b13af 0.0s done
+#14 exporting manifest list sha256:4ca9ec83cb0cf45ad25bd5f7391210ff54cc5f9e5a639c1be048d3bccc210f0c 0.0s done
+#14 naming to docker.io/library/mcp-ch15-companion-backend:local done
+#14 unpacking to docker.io/library/mcp-ch15-companion-backend:local 0.1s done
+#14 DONE 0.5s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
